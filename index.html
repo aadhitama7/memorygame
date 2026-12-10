@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ColorVerse Studio ✨</title>
+<style>
+:root{--ink:#51465f;--muted:#8d829b;--pink:#ffb9d0;--pink2:#ffe0eb;--purple:#c9b8ff;--blue:#bce8ff;--yellow:#ffe99a;--mint:#bff2df;--paper:#fffdfd;--line:#f0e8f3;--shadow:0 12px 32px #76628a18}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff7fb,#f7f4ff 55%,#f0fbff);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{max-width:1440px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#ffb8d0,#cbbaff);display:grid;place-items:center;font-size:25px;box-shadow:var(--shadow)}h1{font-size:22px;margin:0;letter-spacing:-.5px}.sub{font-size:12px;color:var(--muted);margin-top:3px}.top-actions{display:flex;gap:8px;align-items:center}.pill{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:14px;font-weight:700;font-size:13px}.stars{background:#fff4c9}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}.sidebar,.panel,.workspace,.gallery-panel{background:#ffffffd9;border:1px solid #fff;border-radius:24px;box-shadow:var(--shadow)}
+.sidebar{padding:16px;height:max-content;position:sticky;top:15px}.side-label{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#b0a3ba;margin:7px 10px 12px}.nav{display:flex;align-items:center;gap:11px;width:100%;padding:13px 12px;margin:4px 0;border-radius:15px;background:transparent;text-align:left;font-weight:750;color:#766b83}.nav span{font-size:19px}.nav.active{background:linear-gradient(100deg,#ffe3ed,#f0eaff);color:#67517f}.tip{margin-top:20px;padding:14px;border-radius:17px;background:#f5f0ff;font-size:12px;line-height:1.5;color:#766b83}
+main{min-width:0}.welcome{padding:22px 24px;border-radius:23px;background:linear-gradient(110deg,#ffe0eb,#eee6ff 60%,#e0f5ff);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;overflow:hidden}.welcome h2{font-size:24px;margin:0 0 6px}.welcome p{margin:0;color:#786b89;font-size:13px}.mascot{font-size:56px;filter:drop-shadow(0 7px 4px #b68ab533)}
+.workspace{padding:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-head h3{margin:0;font-size:17px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.mode-switch{display:flex;gap:6px;background:#f7f3fa;padding:5px;border-radius:14px}.mode-switch button{padding:9px 12px;border-radius:10px;background:transparent;font-size:12px;font-weight:800;color:#85798f}.mode-switch button.active{background:white;box-shadow:0 3px 10px #6c547a14;color:#65517a}
+.editor{display:grid;grid-template-columns: minmax(0,1fr) 210px;gap:14px}.canvas-wrap{background:#f8f6fb;border:1px dashed #e5dceb;border-radius:19px;padding:14px;min-width:0}.canvas-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11px;color:#93879e}.canvas-holder{background:white;border-radius:14px;overflow:hidden;min-height:360px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #f3edf5}.canvas-holder canvas{width:100%;height:auto;max-height:620px;object-fit:contain;touch-action:none;display:block;cursor:crosshair}
+.tools{background:#fcfaff;border:1px solid #f0eaf4;border-radius:18px;padding:13px}.tool-title{font-size:11px;font-weight:900;letter-spacing:1px;color:#9b8eaa;margin:4px 0 10px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tool{background:white;border:1px solid #eee6f2;border-radius:12px;padding:10px 4px;font-size:18px}.tool small{display:block;font-size:9px;margin-top:4px;color:#82768d;font-weight:700}.tool.active{background:#f1eaff;border-color:#cdbdff}.colors{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.swatch{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #e9e0ed}.swatch.active{box-shadow:0 0 0 2px #8068a4}.custom-color{width:100%;height:35px;border:0;background:white;border-radius:10px;margin-top:9px;padding:3px}.range{width:100%;accent-color:#b99bea}.small-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.soft-btn{background:white;border:1px solid #eee6f2;border-radius:11px;padding:10px 7px;font-size:11px;font-weight:800}.primary{background:linear-gradient(100deg,#ffb9d0,#c8b8ff);border-radius:13px;padding:11px 15px;font-weight:900;color:#5b4b70}.primary:active,.soft-btn:active,.nav:active{transform:scale(.98)}
+.picker-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.template{background:white;border:1px solid var(--line);border-radius:14px;padding:7px 10px;font-size:12px;font-weight:800}.template.active{background:#f1eaff;border-color:#cbbaff}.gallery-panel{padding:18px;margin-top:16px}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.art-card{background:#fff;border:1px solid #f0eaf4;border-radius:16px;padding:9px;min-width:0}.art-thumb{aspect-ratio:4/3;background:#faf7fc;border-radius:11px;overflow:hidden;display:grid;place-items:center}.art-thumb img{width:100%;height:100%;object-fit:contain}.art-name{font-size:12px;font-weight:850;margin:9px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.art-date{font-size:10px;color:#a196aa}.art-actions{display:flex;gap:6px;margin-top:8px}.art-actions button{flex:1;background:#f7f2fb;border-radius:8px;padding:7px 3px;font-size:10px;font-weight:800}
+.empty{text-align:center;padding:36px 15px;color:#9a8ea4}.empty .emoji{font-size:42px}.empty p{font-size:12px}
+.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#5b4d69;color:white;padding:11px 17px;border-radius:30px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1}
+.modal-back{position:fixed;inset:0;background:#40344b66;display:grid;place-items:center;padding:18px;z-index:10}.modal{background:white;border-radius:22px;padding:20px;width:min(390px,100%);box-shadow:var(--shadow)}.modal h3{margin:0 0 12px}.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0 14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;gap:5px;overflow:auto;padding:9px}.side-label,.tip{display:none}.nav{white-space:nowrap;width:auto;padding:10px 12px}.nav span{font-size:16px}.editor{grid-template-columns:1fr}.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tool-section.full{grid-column:1/-1}.canvas-holder{min-height:280px}}
+@media(max-width:560px){.app{padding:11px}.top-actions .pill:first-child{display:none}.welcome{padding:17px}.welcome h2{font-size:20px}.mascot{font-size:42px}.workspace{padding:12px}.section-head{align-items:flex-start;flex-direction:column}.mode-switch{width:100%}.mode-switch button{flex:1}.tools{grid-template-columns:1fr 1fr}.canvas-holder{min-height:230px}.nav{font-size:11px}.nav span{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">🖍️</div><div><h1>ColorVerse Studio</h1><div class="sub">A tiny happy place for big imagination ✨</div></div></div>
+ <div class="top-actions"><div class="pill stars">⭐ <b id="starCount">0</b> Stars</div><button class="pill" id="newBtn">＋ New Art</button></div>
+</header>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-label">YOUR STUDIO</div>
+  <button class="nav active" data-page="studio"><span>🎨</span> Studio</button>
+  <button class="nav" data-page="coloring"><span>🧸</span> Coloring Book</button>
+  <button class="nav" data-page="drawing"><span>✏️</span> Free Drawing</button>
+  <button class="nav" data-page="gallery"><span>🖼️</span> My Gallery</button>
+  <div class="tip">💡 <b>Little tip!</b><br>Try different colors, make a happy mess, and save every masterpiece.</div>
+ </aside>
+ <main>
+  <section class="welcome">
+   <div><h2 id="welcomeTitle">Let’s make something lovely!</h2><p id="welcomeDesc">Pick a page, choose your colors, and let your imagination bloom.</p></div><div class="mascot">🐱🌈</div>
+  </section>
+  <section class="workspace" id="studioPage">
+   <div class="section-head"><div><h3 id="editorTitle">Your creative canvas</h3><p id="editorDesc">A blank page is full of possibilities.</p></div>
+    <div class="mode-switch"><button class="active" id="colorMode">🧸 Coloring</button><button id="drawMode">✏️ Drawing</button></div>
+   </div>
+   <div id="templatePicker" class="picker-row">
+    <button class="template active" data-template="cat">🐱 Kitty</button>
+    <button class="template" data-template="bear">🐻 Bear</button>
+    <button class="template" data-template="rainbow">🌈 Rainbow</button>
+    <button class="template" data-template="flower">🌼 Flower</button>
+    <button class="template" data-template="rocket">🚀 Rocket</button>
+   </div>
+   <div class="editor">
+    <div class="canvas-wrap">
+     <div class="canvas-top"><span>✨ YOUR ARTBOARD</span><span id="canvasHint">Tap an area to fill it</span></div>
+     <div class="canvas-holder"><canvas id="artCanvas" width="800" height="600"></canvas></div>
+    </div>
+    <aside class="tools">
+     <div class="tool-section full"><div class="tool-title">TOOLS</div><div class="tool-grid">
+      <button class="tool active" data-tool="fill" title="Fill">🪣<small>Fill</small></button>
+      <button class="tool" data-tool="brush">🖌️<small>Brush</small></button>
+      <button class="tool" data-tool="pencil">✏️<small>Pencil</small></button>
+      <button class="tool" data-tool="eraser">🧽<small>Eraser</small></button>
+      <button class="tool" data-tool="spray">✨<small>Sprinkles</small></button>
+      <button class="tool" data-tool="stamp">💖<small>Stamp</small></button>
+     </div></div>
+     <div class="tool-section"><div class="tool-title">COLOR PALETTE</div><div class="colors" id="colors"></div><input class="custom-color" type="color" id="customColor" value="#ff9fbd" aria-label="Custom color"></div>
+     <div class="tool-section"><div class="tool-title">BRUSH SIZE <span id="sizeLabel">12</span></div><input class="range" id="brushSize" type="range" min="2" max="48" value="12"><div class="small-actions"><button class="soft-btn" id="undoBtn">↶ Undo</button><button class="soft-btn" id="redoBtn">↷ Redo</button><button class="soft-btn" id="clearBtn">Clear</button><button class="soft-btn" id="saveBtn">💾 Save</button></div></div>
+    </aside>
+   </div>
+  </section>
+  <section class="gallery-panel hidden" id="galleryPage">
+   <div class="section-head"><div><h3>My Gallery 🖼️</h3><p>Your little collection of masterpieces.</p></div><button class="primary" id="galleryNew">＋ Create Art</button></div>
+   <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+ </main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-back hidden" id="nameModal"><div class="modal"><h3>Save your masterpiece ✨</h3><label for="artName">Give your artwork a name</label><input id="artName" maxlength="40" value="My lovely artwork"><div style="display:flex;gap:8px;justify-content:flex-end"><button class="soft-btn" id="cancelSave">Cancel</button><button class="primary" id="confirmSave">Save to Gallery 💗</button></div></div></div>
+<script>
+const canvas=document.getElementById('artCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const colors=['#ff9fbd','#ffcf8e','#ffe78c','#aee8c9','#9eddf5','#bdaeff','#d9b6f4','#f7a9a2','#ffffff','#51465f'];
+let color=colors[0],tool='fill',mode='color',template='cat',drawing=false,last=null,history=[],redoStack=[],stars=0;
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function saveHistory(){history.push(ctx.getImageData(0,0,canvas.width,canvas.height));if(history.length>25)history.shift();redoStack=[]}
+function restore(img){ctx.putImageData(img,0,0)}
+function roundedBg(){ctx.fillStyle='#fff';ctx.fillRect(0,0,800,600)}
+function line(x1,y1,x2,y2,w=8,c='#51465f'){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function outlineCircle(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}
+function path(points,w=8){ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(p=>ctx.lineTo(...p));ctx.strokeStyle='#51465f';ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
+function drawTemplate(which){
+ roundedBg();ctx.lineWidth=9;ctx.strokeStyle='#51465f';ctx.lineCap='round';ctx.lineJoin='round';
+ if(which==='cat'){
+  // ears and head
+  ctx.beginPath();ctx.moveTo(270,245);ctx.lineTo(285,105);ctx.lineTo(390,190);ctx.quadraticCurveTo(400,180,410,190);ctx.lineTo(520,105);ctx.lineTo(535,245);ctx.quadraticCurveTo(585,390,400,430);ctx.quadraticCurveTo(215,390,270,245);ctx.closePath();ctx.stroke();
+  // inner ears
+  path([[295,180],[310,145],[345,195]],5);path([[455,195],[495,145],[510,180]],5);
+  // eyes
+  ctx.fillStyle='#51465f';ctx.beginPath();ctx.arc(345,285,9,0,7);ctx.arc(455,285,9,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(390,315);ctx.quadraticCurveTo(400,325,410,315);ctx.stroke();
+  outlineCircle(315,315,17);outlineCircle(485,315,17);
+  // whiskers
+  path([[270,315],[220,305]],4);path([[275,340],[225,350]],4);path([[530,315],[580,305]],4);path([[525,340],[575,350]],4);
+  // body bow
+  ctx.beginPath();ctx.arc(400,480,42,0,Math.PI*2);ctx.stroke();path([[365,480],[330,450],[330,510],[365,480]],6);path([[435,480],[470,450],[470,510],[435,480]],6);
+ }else if(which==='bear'){
+  outlineCircle(400,300,155);outlineCircle(285,170,58);outlineCircle(515,170,58);
+  ctx.fillStyle='#51465f';ctx.beginPath();ctx.arc(345,280,9,0,7);ctx.arc(455,280,9,0,7);ctx.fill();
+  outlineCircle(400,325,38);ctx.beginPath();ctx.arc(400,315,9,0,7);ctx.fill();
+  path([[400,324],[400,345],[385,355]],5);path([[400,345],[415,355]],5);
+  outlineCircle(320,490,55);outlineCircle(480,490,55);
+ }else if(which==='rainbow'){
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(400,430,220-i*32,Math.PI,Math.PI*2);ctx.stroke()}
+  // clouds
+  [220,580].forEach(x=>{ctx.beginPath();ctx.arc(x,430,38,0,7);ctx.arc(x+35,405,48,0,7);ctx.arc(x+75,430,35,0,7);ctx.stroke()});
+  // stars
+  [[180,180],[600,180],[130,330],[660,310]].forEach(([x,y])=>{ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?13:30;let px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.stroke()});
+ }else if(which==='flower'){
+  for(let i=0;i<8;i++){let a=i*Math.PI/4,x=400+105*Math.cos(a),y=280+105*Math.sin(a);ctx.beginPath();ctx.ellipse(x,y,55,82,a,0,Math.PI*2);ctx.stroke()}
+  outlineCircle(400,280,58);path([[400,338],[400,500]],10);path([[400,420],[330,380],[330,430],[400,455]],7);path([[400,450],[475,400],[475,450],[400,480]],7);
+  path([[330,500],[470,500]],8);
+ }else if(which==='rocket'){
+  ctx.beginPath();ctx.moveTo(400,100);ctx.quadraticCurveTo(560,240,480,420);ctx.lineTo(400,475);ctx.lineTo(320,420);ctx.quadraticCurveTo(240,240,400,100);ctx.closePath();ctx.stroke();
+  outlineCircle(400,280,48);path([[320,390],[250,460],[330,450]],8);path([[480,390],[550,460],[470,450]],8);
+  path([[365,475],[345,535],[400,500],[455,535],[435,475]],8);
+ }
+ // tiny decorative dots
+ ctx.fillStyle='#51465f';[[130,120],[665,115],[150,500],[650,500]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill()});
+}
+function setTemplate(t){template=t;document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.template===t));saveHistory();drawTemplate(t);history=[ctx.getImageData(0,0,800,600)];redoStack=[]}
+function init(){drawTemplate('cat');history=[ctx.getImageData(0,0,800,600)];$('colors').innerHTML=colors.map(c=>`<button class="swatch ${c===color?'active':''}" style="background:${c}" data-color="${c}" aria-label="${c}"></button>`).join('')}
+function setColor(c){color=c;document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('active',s.dataset.color===c))}
+$('colors').addEventListener('click',e=>{let b=e.target.closest('[data-color]');if(b)setColor(b.dataset.color)});
+$('customColor').addEventListener('input',e=>setColor(e.target.value));
+document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b));$('canvasHint').textContent=tool==='fill'?'Tap an area to fill it':'Draw on the canvas'}));
+$('brushSize').addEventListener('input',e=>$('sizeLabel').textContent=e.target.value);
+document.querySelectorAll('.template').forEach(b=>b.addEventListener('click',()=>setTemplate(b.dataset.template)));
+function coords(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function floodFill(startX,startY,fillHex){
+ const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data,w=canvas.width,h=canvas.height;
+ const x=Math.floor(startX),y=Math.floor(startY),pos=(y*w+x)*4,target=[d[pos],d[pos+1],d[pos+2],d[pos+3]];
+ const hex=fillHex.replace('#',''),fill=[parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16),255];
+ if(target.every((v,i)=>Math.abs(v-fill[i])<8))return;
+ const match=(p)=>Math.abs(d[p]-target[0])<24&&Math.abs(d[p+1]-target[1])<24&&Math.abs(d[p+2]-target[2])<24&&Math.abs(d[p+3]-target[3])<24;
+ const stack=[[x,y]],seen=new Uint8Array(w*h);let count=0;
+ while(stack.length&&count<350000){const [cx,cy]=stack.pop();if(cx<0||cy<0||cx>=w||cy>=h)continue;const idx=cy*w+cx;if(seen[idx])continue;seen[idx]=1;const p=idx*4;if(!match(p))continue;
+ d[p]=fill[0];d[p+1]=fill[1];d[p+2]=fill[2];d[p+3]=255;count++;
+ stack.push([cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]);
+ }
+ ctx.putImageData(img,0,0);
+}
+function pointerDown(e){e.preventDefault();const p=coords(e);if(tool==='fill'){saveHistory();floodFill(p.x,p.y,color);return}drawing=true;last=p;saveHistory();canvas.setPointerCapture(e.pointerId);paintDot(p)}
+function paintDot(p){const size=+$('brushSize').value;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ if(tool==='eraser'){ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.beginPath();ctx.arc(p.x,p.y,size,0,Math.PI*2);ctx.fill()}
+ else if(tool==='stamp'){ctx.fillStyle=color;ctx.font=`${size*2+16}px sans-serif`;ctx.fillText('💖',p.x-size,p.y+size)}
+ else if(tool==='spray'){ctx.fillStyle=color;for(let i=0;i<18;i++){const a=Math.random()*Math.PI*2,r=Math.random()*size*2;ctx.beginPath();ctx.arc(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,2.5,0,7);ctx.fill()}}
+ else{ctx.strokeStyle=color;ctx.lineWidth=tool==='pencil'?Math.max(2,size*.45):size;ctx.beginPath();ctx.moveTo(last?last.x:p.x,last?last.y:p.y);ctx.lineTo(p.x,p.y);ctx.stroke()}
+ ctx.restore()}
+function pointerMove(e){if(!drawing)return;const p=coords(e);paintDot(p);last=p}
+function pointerUp(){drawing=false;last=null}
+canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);
+$('undoBtn').onclick=()=>{if(history.length>1){redoStack.push(history.pop());restore(history[history.length-1])}else toast('Nothing to undo yet')};
+$('redoBtn').onclick=()=>{if(redoStack.length){const im=redoStack.pop();history.push(im);restore(im)}};
+$('clearBtn').onclick=()=>{if(confirm('Clear this canvas and start fresh?')){saveHistory();if(mode==='color')drawTemplate(template);else{ctx.fillStyle='#fff';ctx.fillRect(0,0,800,600)}history.push(ctx.getImageData(0,0,800,600))}};
+function setMode(m){mode=m;$('colorMode').classList.toggle('active',m==='color');$('drawMode').classList.toggle('active',m==='draw');$('templatePicker').classList.toggle('hidden',m==='draw');$('editorTitle').textContent=m==='color'?'Coloring time!':'Your creative canvas';$('editorDesc').textContent=m==='color'?'Pick a cute picture and bring it to life.':'A blank page is full of possibilities.';$('canvasHint').textContent=m==='color'?'Tap an area to fill it':'Draw on the canvas';if(m==='draw'){ctx.fillStyle='#fff';ctx.fillRect(0,0,800,600);history=[ctx.getImageData(0,0,800,600)];redoStack=[]}else setTemplate(template)}
+$('colorMode').onclick=()=>setMode('color');$('drawMode').onclick=()=>setMode('draw');
+function dataURL(){return canvas.toDataURL('image/png')}
+function getGallery(){try{return JSON.parse(localStorage.getItem('colorverse_gallery')||'[]')}catch(e){return []}}
+function setGallery(g){try{localStorage.setItem('colorverse_gallery',JSON.stringify(g))}catch(e){toast('Storage full — download your art as PNG to keep it safe!')}}
+$('saveBtn').onclick=()=>{$('nameModal').classList.remove('hidden');$('artName').focus()};
+$('cancelSave').onclick=()=>$('nameModal').classList.add('hidden');
+$('confirmSave').onclick=()=>{const g=getGallery();g.unshift({id:Date.now(),name:$('artName').value.trim()||'My artwork',date:new Date().toLocaleDateString('id-ID'),image:dataURL(),mode:mode});setGallery(g.slice(0,40));$('nameModal').classList.add('hidden');stars+=10;$('starCount').textContent=stars;try{localStorage.setItem('colorverse_stars',stars)}catch(e){};toast('Saved to your gallery! +10 Stars 💗');renderGallery()};
+function renderGallery(){const g=getGallery(),grid=$('galleryGrid');if(!g.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="emoji">🖼️</div><b>Your gallery is waiting!</b><p>Save your first masterpiece and it will appear here.</p></div>';return}
+ grid.innerHTML=g.map(a=>`<article class="art-card"><div class="art-thumb"><img src="${a.image}" alt="${a.name}"></div><div class="art-name" title="${a.name.replaceAll('"','&quot;')}">${escapeHtml(a.name)}</div><div class="art-date">${a.date} · ${a.mode==='draw'?'Drawing':'Coloring'}</div><div class="art-actions"><button data-open="${a.id}">Open</button><button data-download="${a.id}">PNG ↓</button><button data-delete="${a.id}">✕</button></div></article>`).join('')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('galleryGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let g=getGallery(),id=+Object.keys(b.dataset).map(k=>b.dataset[k])[0],a=g.find(x=>x.id===id);if(b.dataset.delete){if(confirm('Delete this artwork?')){setGallery(g.filter(x=>x.id!==id));renderGallery()}}else if(b.dataset.download&&a){downloadData(a.image,a.name)}else if(b.dataset.open&&a){const im=new Image();im.onload=()=>{setMode(a.mode);ctx.clearRect(0,0,800,600);ctx.drawImage(im,0,0,800,600);history=[ctx.getImageData(0,0,800,600)];redoStack=[];showPage('studio')};im.src=a.image}});
+function downloadData(url,name){const a=document.createElement('a');a.href=url;a.download=(name||'colorverse-art').replace(/[^a-z0-9-_ ]/gi,'').trim().replaceAll(' ','-')+'.png';a.click()}
+$('newBtn').onclick=$('galleryNew').onclick=()=>{showPage('studio');setMode('draw');toast('A fresh canvas is ready!')};
+function showPage(page){$('studioPage').classList.toggle('hidden',page==='gallery');$('galleryPage').classList.toggle('hidden',page!=='gallery');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));if(page==='gallery')renderGallery();if(page==='coloring')setMode('color');if(page==='drawing')setMode('draw');if(page!=='gallery'){$('welcomeTitle').textContent=page==='drawing'?'Let your imagination run wild!':page==='coloring'?'A little color goes a long way!':'Let’s make something lovely!';$('welcomeDesc').textContent=page==='drawing'?'Your canvas, your rules.':'Pick a page, choose your colors, and let your imagination bloom.'}}
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>showPage(n.dataset.page));
+$('starCount').textContent=localStorage.getItem('colorverse_stars')||'0';stars=+(localStorage.getItem('colorverse_stars')||0);
+init();renderGallery();
+</script>
+</body>
+</html>
